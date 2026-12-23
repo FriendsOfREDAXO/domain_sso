@@ -1,6 +1,6 @@
 # Changelog – Domain SSO
 
-## [1.1.1] – unveröffentlicht
+## [1.1.1] – 2026-12-23
 
 ### Behoben
 
