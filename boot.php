@@ -29,10 +29,16 @@ if (rex_addon::get('info_center')->isAvailable()) {
 }
 
 if (rex::isFrontend()) {
-    // Ticket einlösen und weiterleiten – nach YRewrite (Domains werden dort bei PACKAGES_INCLUDED geladen), vor jeder Seitenausgabe
+    // Ticket einlösen und weiterleiten – vor jeder Seitenausgabe und vor Wartungs-AddOns (upkeep, maintenance),
+    // die sonst die Wartungsseite statt der Anmeldung ausliefern und die Kette über die Domains abbrechen.
+    // Das Einlösen endet immer mit einer Weiterleitung; YRewrite lädt seine Domains erst bei PACKAGES_INCLUDED,
+    // daher hier selbst laden.
     $domainSsoToken = rex_get(Token::PARAM, 'string', '');
     if ('' !== $domainSsoToken) {
-        rex_extension::register('PACKAGES_INCLUDED', static fn () => Sso::redeemFromRequest($domainSsoToken));
+        rex_extension::register('PACKAGES_INCLUDED', static function () use ($domainSsoToken): void {
+            rex_yrewrite::init();
+            Sso::redeemFromRequest($domainSsoToken);
+        }, rex_extension::EARLY);
     }
     return;
 }
