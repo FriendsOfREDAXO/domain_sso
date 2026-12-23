@@ -1,5 +1,11 @@
 # Changelog – Domain SSO
 
+## [1.1.1] – unveröffentlicht
+
+### Behoben
+
+- Anmeldung über die Domains bricht nicht mehr ab, wenn die Website im Wartungsmodus ist (z. B. upkeep oder maintenance). Das Ticket wurde bisher erst nach dem Wartungs-AddOn eingelöst, das stattdessen die Wartungsseite auslieferte; angemeldete Redakteure landeten dort statt im Backend. Jetzt wird das Ticket vorher eingelöst.
+
 ## [1.1.0] – 2026-10-03
 
 ### Neu
