@@ -18,10 +18,16 @@ final class DomainSwitchWidget extends AbstractWidget
 {
     protected string $id = 'domain_sso';
 
+    /** info_center ab 3.0: im Shadow DOM mit dessen Bausteinen darstellen (ältere Versionen ignorieren das) */
+    protected bool $isolated = true;
+    protected string $icon = 'globe';
+    protected string $description = '';
+
     public function __construct()
     {
         parent::__construct();
         $this->title = rex_i18n::msg('domain_sso_ic_title');
+        $this->description = rex_i18n::msg('domain_sso_ic_description');
     }
 
     public function render(): string
@@ -35,6 +41,34 @@ final class DomainSwitchWidget extends AbstractWidget
         $groupKey = '' !== (string) session_id() ? SessionGroup::keyOf((string) session_id()) : null;
         $live = null !== $groupKey ? array_flip(SessionGroup::liveHosts($groupKey)) : [];
         $backend = self::backendPath();
+
+        $hintText = count($live) + (isset($live[$current]) ? 0 : 1) < count($domains) ? rex_i18n::rawMsg('domain_sso_ic_hint') : '';
+
+        // info_center ab 3.0
+        if (class_exists(\KLXM\InfoCenter\Ui::class)) {
+            $rows = [];
+            $frontend = \KLXM\InfoCenter\InfoCenter::isFrontendContext();
+            foreach ($domains as $host => $baseUrl) {
+                $isCurrent = $host === $current;
+                $loggedIn = $isCurrent || isset($live[$host]);
+                $websiteLabel = rex_i18n::rawMsg('domain_sso_ic_website') . ': ' . $host;
+                $backendLabel = rex_i18n::rawMsg('domain_sso_ic_backend') . ': ' . $host;
+                // Zeile führt in denselben Bereich (Website bzw. Backend) der anderen Domain, das Symbol in den jeweils anderen
+                $rows[] = \KLXM\InfoCenter\Ui::row(
+                    $host,
+                    $frontend ? $baseUrl : $baseUrl . $backend,
+                    rex_i18n::rawMsg($loggedIn ? 'domain_sso_ic_logged_in' : 'domain_sso_ic_not_yet'),
+                    $loggedIn ? 'check' : 'globe',
+                    $isCurrent ? rex_i18n::rawMsg('domain_sso_ic_current') : '',
+                    '',
+                    $frontend
+                        ? \KLXM\InfoCenter\Ui::iconLink('dashboard', $backendLabel, $baseUrl . $backend)
+                        : \KLXM\InfoCenter\Ui::iconLink('globe', $websiteLabel, $baseUrl),
+                );
+            }
+
+            return $this->wrapContent(\KLXM\InfoCenter\Ui::list($rows) . ('' !== $hintText ? '<p class="ic-hint">' . rex_escape($hintText) . '</p>' : ''));
+        }
 
         $items = '';
         foreach ($domains as $host => $baseUrl) {
@@ -52,9 +86,7 @@ final class DomainSwitchWidget extends AbstractWidget
                 . '</span></li>';
         }
 
-        $hint = count($live) + (isset($live[$current]) ? 0 : 1) < count($domains)
-            ? '<p class="domain-sso-ic__hint">' . rex_escape(rex_i18n::msg('domain_sso_ic_hint')) . '</p>'
-            : '';
+        $hint = '' !== $hintText ? '<p class="domain-sso-ic__hint">' . rex_escape($hintText) . '</p>' : '';
 
         return $this->wrapContent(self::style() . '<ul class="domain-sso-ic">' . $items . '</ul>' . $hint);
     }
