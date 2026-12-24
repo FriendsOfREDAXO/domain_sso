@@ -24,3 +24,4 @@ domain_sso_ic_backend = Backend
 domain_sso_ic_logged_in = logged in
 domain_sso_ic_not_yet = not logged in yet
 domain_sso_ic_hint = Not yet logged in on all domains – opening the backend catches up automatically.
+domain_sso_ic_description = Switch between the domains of this installation

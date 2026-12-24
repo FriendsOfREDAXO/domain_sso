@@ -24,3 +24,4 @@ domain_sso_ic_backend = Backend
 domain_sso_ic_logged_in = angemeldet
 domain_sso_ic_not_yet = noch nicht angemeldet
 domain_sso_ic_hint = Noch nicht auf allen Domains angemeldet – ein Aufruf im Backend holt das automatisch nach.
+domain_sso_ic_description = Zwischen den Domains dieser Installation wechseln

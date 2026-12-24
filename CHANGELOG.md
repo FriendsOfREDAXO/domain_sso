@@ -1,5 +1,11 @@
 # Changelog – Domain SSO
 
+## [1.2.0] – 2026-12-24
+
+### Neu
+
+- Widget für info_center ab 3.0: wird im Info Center isoliert dargestellt (Shadow DOM) und nutzt dessen Bausteine. Eine Zeile führt in denselben Bereich der anderen Domain (Website bzw. Backend), das Symbol daneben in den jeweils anderen. Mit info_center 2.x bleibt alles wie bisher.
+
 ## [1.1.1] – 2026-12-23
 
 ### Behoben
