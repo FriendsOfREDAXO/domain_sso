@@ -62,7 +62,7 @@ final class DomainSwitchWidget extends AbstractWidget
                     $isCurrent ? rex_i18n::rawMsg('domain_sso_ic_current') : '',
                     '',
                     $frontend
-                        ? \KLXM\InfoCenter\Ui::iconLink('dashboard', $backendLabel, $baseUrl . $backend)
+                        ? \KLXM\InfoCenter\Ui::iconLink('settings', $backendLabel, $baseUrl . $backend)
                         : \KLXM\InfoCenter\Ui::iconLink('globe', $websiteLabel, $baseUrl),
                 );
             }
